@@ -1,0 +1,81 @@
+.comic-editor-area {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.comic-image-container {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.speech-bubble {
+    position: absolute;
+    background: white;
+    border: 2px solid #000;
+    border-radius: 20px;
+    padding: 10px;
+    cursor: move;
+    min-width: 80px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    word-break: break-word;
+    overflow: hidden;
+    resize: both;
+}
+
+.speech-bubble-speech {
+    background: white;
+    border-color: #000;
+}
+
+.speech-bubble-thought {
+    background: #f0f0f0;
+    border-color: #666;
+    border-style: dashed;
+}
+
+.speech-bubble-caption {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 5px;
+    font-style: italic;
+}
+
+.editor-toolbar {
+    background: #e9ecef;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.elements-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.element-item {
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: white;
+}
+
+.element-item:hover {
+    background: #f8f9fa;
+}
+
+.drawing-mode {
+    cursor: crosshair !important;
+}
+
+.drawing-mode .comic-image-container {
+    border: 2px dashed #007bff;
+}

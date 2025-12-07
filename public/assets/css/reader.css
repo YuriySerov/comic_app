@@ -1,0 +1,253 @@
+.reader-mode {
+    background: #1a1a1a;
+    color: white;
+    overflow: hidden;
+}
+
+.reader-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    padding: 0.5rem 0;
+}
+
+.reader-container {
+    margin-top: 60px;
+    height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.page-navigation {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 1020;
+    pointer-events: none;
+}
+
+.nav-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    padding: 20px 15px;
+    font-size: 24px;
+    text-decoration: none;
+    pointer-events: all;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+}
+
+.nav-button:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.prev-button {
+    left: 20px;
+    border-radius: 0 8px 8px 0;
+}
+
+.next-button {
+    right: 20px;
+    border-radius: 8px 0 0 8px;
+}
+
+.page-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: auto;
+}
+
+.comic-page {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    display: inline-block;
+}
+
+.page-image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.reader-controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 15px 0;
+    z-index: 1030;
+    border-top: 1px solid #333;
+}
+
+.page-indicator {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.current-page {
+    color: #007bff;
+}
+
+.page-separator {
+    margin: 0 10px;
+    opacity: 0.7;
+}
+
+.total-pages {
+    opacity: 0.7;
+}
+
+.reader-help {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    z-index: 1040;
+}
+
+.speech-bubble-reader {
+    position: absolute;
+    background: white;
+    border: 2px solid #000;
+    border-radius: 20px;
+    padding: 10px;
+    color: black;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    word-break: break-word;
+    overflow: hidden;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.speech-bubble-speech {
+    background: white;
+    border-color: #000;
+}
+
+.speech-bubble-thought {
+    background: #f8f9fa;
+    border-color: #6c757d;
+    border-style: dashed;
+}
+
+.speech-bubble-caption {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 8px;
+    font-style: italic;
+    color: #333;
+}
+
+.fullscreen-mode .reader-navbar,
+.fullscreen-mode .reader-controls,
+.fullscreen-mode .reader-help {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.fullscreen-mode:hover .reader-navbar,
+.fullscreen-mode:hover .reader-controls,
+.fullscreen-mode:hover .reader-help {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .reader-container {
+        margin-top: 50px;
+        height: calc(100vh - 100px);
+    }
+
+    .nav-button {
+        padding: 15px 10px;
+        font-size: 20px;
+    }
+
+    .prev-button {
+        left: 10px;
+    }
+
+    .next-button {
+        right: 10px;
+    }
+
+    .reader-controls {
+        padding: 10px 0;
+    }
+
+    .speech-bubble-reader {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-container {
+        padding: 10px;
+    }
+
+    .nav-button {
+        padding: 12px 8px;
+        font-size: 18px;
+    }
+
+    .reader-help {
+        bottom: 70px;
+        right: 10px;
+    }
+}
+
+.comic-page {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.page-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.page-container::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+.page-container::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+.page-container::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
